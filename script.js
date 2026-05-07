@@ -5,7 +5,7 @@ let error = ''
 let loading = false
 
 // Third Party URL for data, First get data, then save in state variable
-const url = 'https://api.adviceslip.com/dvice'
+const url = 'https://api.adviceslip.com/advice'
 
 /** 2. Now, comes the direct DOM Manipulation part */
 
@@ -17,12 +17,23 @@ const countElem = document.querySelector('.count')
 const mainElem = document.querySelector('.main-content')
 
 async function getAdvice() {
+  mainElem.textContent = 'Loading ...'
   try {
-    mainElem.textContent = 'Loading ...'
     const response = await fetch(url)
     const data = await response.json()
 
-    console.log(data)
+    const { advice } = data.slip
+    count += 1
+
+    const htmlTemplate = `<div class="main-content flex flex-col justify-center items-center">
+    
+      <h1 class="count text-5xl">${count}</h1>
+      
+      <p class="advice my-5">${advice}</p>
+      <button class="px-4 py-2 border border-orange-600 rounded-sm">Get Advice</button>
+    </div>`
+
+    mainElem.innerHTML = htmlTemplate
   } catch (error) {
     mainElem.textContent = 'Error Loading Advice'
   }
