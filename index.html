@@ -6,13 +6,14 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0" />
     <title>Vanilla.JS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
   </head>
-  <body>
+  <body class="flex flex-col justify-center items-center min-h-screen">
     <!-- This data is defined in JS -->
-    <h1 class="count">0</h1>
+    <h1 class="count text-5xl">0</h1>
     <!-- This Data comes from API -->
-    <p class="advice">Life as if you are a stranger</p>
-    <button>Get Advice</button>
+    <p class="advice my-5">Life as if you are a stranger</p>
+    <button class="px-4 py-2 border border-orange-600 rounded-sm">Get Advice</button>
 
     <script src="script.js"></script>
   </body>
