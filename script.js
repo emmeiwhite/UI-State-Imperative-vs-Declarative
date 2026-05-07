@@ -39,4 +39,9 @@ async function getAdvice() {
   }
 }
 
-getAdvice()
+// 3. Important part: Events. It is the events which modifies UI by one way or the other.
+// Events can be user-events, system-events (response of API) etc
+
+btnElem.addEventListener('click', function () {
+  getAdvice()
+})
